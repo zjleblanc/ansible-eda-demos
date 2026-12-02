@@ -5,7 +5,7 @@
 
   vars:
     # Unpack content from the AI Agent task
-    ujt_agent_content: "{{ ujt_content | from_json }}"
+    ujt_agent_content: "{{ ujt_content | extract_json }}"
     # Required inputs from the AI Agent task
     job_link: "{{ ujt_agent_content.job_link }}"
     playbook_url: "{{ ujt_agent_content.playbook_url }}"

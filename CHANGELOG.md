@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-02 — Harden AI agent JSON parsing in failure notifications
+
+### Added
+- `extract_json` filter in `playbooks/filter_plugins/common.py` that trims content to the first `{` / last `}` before parsing, so wrapped or fenced AI agent output still loads as JSON
+
+### Changed
+- `playbooks/jt_failure_notification.yml` now uses `extract_json` instead of bare `from_json` when unpacking `ujt_content`
+
 ## 2026-10-20 — Fix recursion errors in failure scenarios
 
 ### Fixed

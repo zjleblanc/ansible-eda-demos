@@ -1,3 +1,6 @@
+import json
+
+
 class FilterModule(object):
 
     def filters(self):
@@ -5,8 +8,17 @@ class FilterModule(object):
             "codify": self.do_codify,
             "parse_top" : self.do_parse_top,
             "parse_lsof" : self.do_parse_lsof,
-            "num_gt": self.do_num_gt
+            "num_gt": self.do_num_gt,
+            "extract_json": self.do_extract_json,
         }
+
+    def do_extract_json(self, content: str):
+        """Trim to first '{' .. last '}' and parse as JSON."""
+        start = content.find("{")
+        end = content.rfind("}")
+        if start == -1 or end == -1 or end < start:
+            raise ValueError("No JSON object found in content")
+        return json.loads(content[start : end + 1])
 
     def do_codify(self, content, endline='\n'):
         return '[code]<pre>' + content.replace(endline,'<br>') + '</pre>[/code]'
